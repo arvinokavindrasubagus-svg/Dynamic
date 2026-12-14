@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; media-src 'self'" />
+  <title>Dynamic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="titlebar" id="titlebar">
+    <div class="brand">
+      <div id="logo-fallback" class="brand-logo-fallback">D</div>
+      <img id="logo" class="brand-logo" src="Dynamic.png" alt="Dynamic" 
+           onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" />
+      <span class="brand-name">Dynamic</span>
+      <span class="brand-tag">the future of notepad</span>
+    </div>
+    <div class="titlebar-spacer"></div>
+    <div class="window-controls">
+      <button id="btn-theme" class="icon-btn" title="Toggle theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="btn-min" class="win-btn" title="Minimize">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button id="btn-max" class="win-btn" title="Maximize">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+      </button>
+      <button id="btn-close" class="win-btn close" title="Close">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav class="sidebar-tabs">
+        <button class="stab active" data-panel="files">Files</button>
+        <button class="stab" data-panel="extensions">Extensions</button>
+        <button class="stab" data-panel="compile">Compile</button>
+        <button class="stab" data-panel="help">Help</button>
+      </nav>
+
+      <section class="panel active" id="panel-files">
+        <div class="panel-head">
+          <span class="panel-head-title">Files</span>
+          <div class="panel-head-actions">
+            <button id="btn-open-os" class="mini-btn" title="Open file or folder from computer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button id="btn-reveal" class="mini-btn" title="Open notes folder">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <button id="btn-new-file" class="mini-btn" title="New file (Ctrl+N)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="file-controls">
+          <input id="file-search" class="file-search" type="search" placeholder="Filter files…" aria-label="Filter files" />
+          <select id="file-sort" class="file-sort" aria-label="Sort files">
+            <option value="modified">Recently modified</option>
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="size-desc">Largest first</option>
+            <option value="modified-asc">Oldest first</option>
+            <option value="custom">Custom order · drag to rearrange</option>
+          </select>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+        <div class="sidebar-hint">
+          Hold <kbd>Tab</kbd> + scroll to fly through files.<br />Release to open.
+          <span id="file-order-hint"></span>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-extensions">
+        <p class="panel-desc">
+          Hello!, unfortunately we dont have a server to get extensions, so make a
+          manifest file in a folder, with a <code>main.js</code> inside, and an
+          <code>index.html</code> if you want it to have UI/UX, then just compile it all
+          into a <code>.DTE</code> by putting all the files inside the tab saying
+          <strong>“Compile”</strong>.
+        </p>
+        <h4 class="panel-title">Installed</h4>
+        <ul id="ext-list" class="ext-list"></ul>
+      </section>
+
+      <section class="panel" id="panel-compile">
+        <h3 class="panel-title">Compile an extension</h3>
+        <p class="panel-desc">
+          Pick a folder containing <code>manifest.json</code>, <code>main.js</code> and
+          optionally <code>index.html</code>. Dynamic bundles everything into a single
+          <code>.DTE</code> file.
+        </p>
+        <button id="btn-pick-folder" class="btn wide">Choose folder…</button>
+        <div id="compile-path" class="pick-path">No folder selected</div>
+
+        <label class="field-label" for="compile-name">Extension name</label>
+        <input id="compile-name" class="text-input" placeholder="MyExtension" />
+
+        <button id="btn-compile" class="btn wide primary">Compile to .DTE</button>
+
+        <hr class="rule" />
+
+        <h3 class="panel-title">Import</h3>
+        <p class="panel-desc">Already have a <code>.DTE</code>? Drop it in here.</p>
+        <button id="btn-import" class="btn wide">Import .DTE</button>
+
+        <div id="compile-status" class="panel-status"></div>
+      </section>
+
+      <section class="panel" id="panel-help">
+        <h4 class="panel-title">Keyboard Shortcuts</h4>
+        <ul class="shortcut-list">
+          <li class="shortcut-item"><span class="shortcut-desc">Switch files</span> <span><kbd>Tab</kbd> + Scroll</span></li>
+          <li class="shortcut-item"><span class="shortcut-desc">Command palette</span> <span><kbd>Ctrl</kbd> + <kbd>K</kbd></span></li>
+          <li class="shortcut-item"><span class="shortcut-desc">New file</span> <span><kbd>Ctrl</kbd> + <kbd>N</kbd></span></li>
+          <li class="shortcut-item"><span class="shortcut-desc">Save file</span> <span><kbd>Ctrl</kbd> + <kbd>S</kbd></span></li>
+          <li class="shortcut-item"><span class="shortcut-desc">Edit mode</span> <span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd></span></li>
+          <li class="shortcut-item"><span class="shortcut-desc">Read-only mode</span> <span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Bksp</kbd></span></li>
+          <li class="shortcut-item"><span class="shortcut-desc">Zen mode</span> <span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></span></li>
+        </ul>
+        <p class="panel-desc">Filter and sort files from the Files panel. Drag any file to create a Custom order used by Tab + scroll. Right-click a file for properties, delete, or a permanent opening mode. Echo finds a passage in another note; Today’s prompt offers a writing spark; Time Capsules reveal a saved passage after a week.</p>
+      </section>
+    </aside>
+
+    <main class="editor">
+      <div class="editor-bar">
+        <div class="mode-switch">
+          <button id="mode-btn" class="mode-btn" title="Switch mode">read-only</button>
+          <div id="mode-menu" class="menu hidden">
+            <button data-mode="readonly">Read-only</button>
+            <button data-mode="edit">Edit</button>
+          </div>
+        </div>
+
+        <span id="current-file" class="current-file">No file</span>
+        <span id="save-state" class="save-state"></span>
+
+        <div class="editor-bar-spacer"></div>
+
+        <div class="tools">
+          <button class="tool" id="btn-echo" title="Find an Echo in another note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14.5-4.7L21 10"/><path d="M21 4v6h-6"/><path d="M20 12a8 8 0 0 1-14.5 4.7L3 14"/><path d="M3 20v-6h6"/></svg>
+          </button>
+          <button class="tool" id="btn-prompt" title="Get today's writing prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z"/><path d="M9 22h6M10 19v3M14 19v3"/></svg>
+          </button>
+          <button class="tool" id="btn-capsule" title="Open or seal a time capsule">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l2 4v7H3v-7z"/><path d="M3 12h5l2 3h4l2-3h5"/><path d="M12 2v4M9 4l3 2 3-2"/></svg>
+          </button>
+          <button class="tool" id="btn-palette" title="Command palette (Ctrl+K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 0 0 3-3z"/></svg>
+          </button>
+          <button class="tool" id="btn-speak" title="Read aloud">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+          <button class="tool" id="btn-sound" title="Typewriter sound">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" ry="2"/><line x1="6" y1="8" x2="6.01" y2="8"/><line x1="10" y1="8" x2="10.01" y2="8"/><line x1="14" y1="8" x2="14.01" y2="8"/><line x1="18" y1="8" x2="18.01" y2="8"/><line x1="8" y1="12" x2="8.01" y2="12"/><line x1="12" y1="12" x2="12.01" y2="12"/><line x1="16" y1="12" x2="16.01" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></svg>
+          </button>
+          <button class="tool" id="btn-zen" title="Zen mode (Ctrl+Shift+Z)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+          </button>
+          <button class="tool" id="btn-save" title="Save (Ctrl+S)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-body">
+        <div class="gutter" id="gutter"></div>
+        <textarea id="editor" spellcheck="true" wrap="off" readonly></textarea>
+      </div>
+
+      <footer class="statusbar">
+        <div class="vibe">
+          <span class="vibe-cap">vibe</span>
+          <div class="vibe-track"><div id="vibe-fill"></div></div>
+          <span id="vibe-label" class="vibe-label">Chill</span>
+        </div>
+
+        <div class="stats">
+          <span id="stat-words">0 words</span>
+          <span id="stat-chars">0 chars</span>
+          <span id="stat-read">~1 min read</span>
+          <span id="stat-session">00:00</span>
+        </div>
+
+        <div class="timemachine">
+          <span class="tm-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99H17l-4-4 4-4-.01-.01H18V2H6z"/></svg>
+          </span>
+          <input type="range" id="snapshot-range" min="0" max="0" value="0" disabled />
+          <span id="snapshot-label" class="tm-label">—</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="switcher" class="switcher hidden">
+    <div class="switcher-inner">
+      <div class="switcher-title">
+        <kbd>Tab</kbd> + scroll to switch · release to open
+      </div>
+      <ul id="switcher-list" class="switcher-list"></ul>
+    </div>
+  </div>
+
+  <div id="palette" class="palette hidden">
+    <div class="palette-box">
+      <input id="palette-input" class="palette-input" placeholder="Type a file name or command…" />
+      <ul id="palette-list" class="palette-list"></ul>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay hidden">
+    <div class="modal">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <input id="modal-input" class="text-input" type="text" />
+      <label id="modal-checkbox-row" class="modal-checkbox hidden">
+        <input id="modal-checkbox" type="checkbox" />
+        <span id="modal-checkbox-label"></span>
+      </label>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn ghost">Cancel</button>
+        <button id="modal-ok" class="btn primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="file-context-menu" class="file-context-menu hidden" role="menu"></div>
+
+  <div id="toasts" class="toasts"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

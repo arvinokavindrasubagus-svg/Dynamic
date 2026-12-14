@@ -1,0 +1,50 @@
+{
+  "name": "dynamic",
+  "version": "0.0.1",
+  "description": "Dynamic -The future of notepad",
+  "main": "main.js",
+  "dependencies": {
+    "debug": "^4.4.3",
+    "env-paths": "^3.0.0",
+    "graceful-fs": "^4.2.12",
+    "ms": "^2.1.3",
+    "progress": "^2.0.3",
+    "semver": "^7.8.6",
+    "sumchecker": "^3.0.1",
+    "undici": "^7.30.5",
+    "undici-types": "^7.24.6"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "@electron/asar": "^4.3.4",
+    "@electron/universal": "^3.0.6",
+    "tar": "^8.1.8",
+    "app-builder-lib": {
+      "minimatch": "^11.0.13"
+    },
+    "temp": {
+      "rimraf": "^6.1.5"
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.blehcat.dynamic",
+    "productName": "Dynamic",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "Dynamic.ico"
+    }
+  },
+  "author": "BlehCat",
+  "license": "ISC"
+}
