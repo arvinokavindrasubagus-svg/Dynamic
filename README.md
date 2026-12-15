@@ -22,7 +22,7 @@
 * **Same Same, But Different:** Identical dark minimalist UI, workflow, and features—now powered by native Rust performance and minimal memory usage.
 * **Instant Startup:** Open, edit, and switch notes without the bloat.
 
-**[Download Dynamic and Dynamic Phoenix on GitHub Releases](releases)**
+**[Download Dynamic and Dynamic Phoenix on GitHub Releases](https://github.com/arvinokavindrasubagus-svg/Dynamic/releases/)**
 
 ---
 
