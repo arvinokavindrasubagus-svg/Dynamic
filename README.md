@@ -7,8 +7,12 @@
     <a href="https://github.com">
       <img src="https://shields.io" alt="Download Latest Release" />
     </a>
+    &nbsp;&nbsp;
     <img src="https://shields.io" alt="Built in Rust" />
-    <img src="https://shields.io" alt="MIT License" />
+    &nbsp;&nbsp;
+    <a href="https://github.com">
+      <img src="https://shields.io" alt="MIT License" />
+    </a>
   </p>
 </div>
 
