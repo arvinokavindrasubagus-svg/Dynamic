@@ -4,15 +4,11 @@
   <p><strong>The Future of Notepad.</strong></p>
 
   <p>
-    <a href="https://github.com">
-      <img src="https://shields.io" alt="Download Latest Release" />
-    </a>
-    &nbsp;&nbsp;
-    <img src="https://shields.io" alt="Built in Rust" />
-    &nbsp;&nbsp;
-    <a href="https://github.com">
-      <img src="https://shields.io" alt="MIT License" />
-    </a>
+    <a href="releases/latest"><strong>Download Latest Release</strong></a>
+    &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+    <code>Dynamic Phoenix: ~10 MB (Rust)</code>
+    &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+    <a href="LICENSE"><code>MIT License</code></a>
   </p>
 </div>
 
@@ -26,7 +22,7 @@
 * **Same Same, But Different:** Identical dark minimalist UI, workflow, and features—now powered by native Rust performance and minimal memory usage.
 * **Instant Startup:** Open, edit, and switch notes without the bloat.
 
-**[Download Dynamic and Dynamic Phoenix on GitHub Releases](https://github.com)**
+**[Download Dynamic and Dynamic Phoenix on GitHub Releases](releases)**
 
 ---
 
@@ -64,7 +60,7 @@
 ## Getting Started
 
 ### Option 1: Download Pre-built Binaries (Recommended)
-1. Go to the **[Releases page](https://github.com)**.
+1. Go to the **[Releases page](releases/latest)**.
 2. Download **Dynamic Phoenix** (10 MB Rust build) or the classic edition.
 3. Run the executable and start writing.
 
@@ -80,7 +76,7 @@ npm start
 
 ## License
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.
 
 <br><br><br>
 <div align="right">
